@@ -1,5 +1,5 @@
 // Cole o link de pagamento entre as aspas para ativar o botão.
-const checkoutURL = "";
+const checkoutURL = "https://pay.cakto.com.br/w8624f7_1513113";
 const compra = document.querySelector("#compra");
 if (/^https:\/\//i.test(checkoutURL)) {
   compra.disabled = false;

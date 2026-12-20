@@ -396,3 +396,9 @@ img[src$="mordidas.webp"]{object-position:50% 29%}
 @media(max-width:600px){.stage{border-radius:17px}.showcase{margin-top:1.4rem}.caption{min-height:4.8em}.scene-line div{gap:5px}.scene-line button{width:38px;height:38px}.timeline{gap:5px}}
 @media(max-width:375px){.caption{min-height:6.4em}}
 
+
+#autora{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:8%;max-width:1060px;padding-bottom:0}
+#autora img{width:100%;height:auto;border-radius:48% 48% 24px 24px;box-shadow:-9px 9px #ffe6a9}
+#autora p{margin-top:1em;font-size:1.06rem;color:var(--body);line-height:1.65;text-wrap:pretty}
+#autora strong{color:var(--ink)}
+@media(max-width:760px){#autora{grid-template-columns:1fr;gap:32px;max-width:480px}#autora img{width:76%;max-width:310px;margin:auto}#autora h2,#autora .label{text-align:center}#autora p{font-size:1rem}}

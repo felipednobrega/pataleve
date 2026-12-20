@@ -72,10 +72,11 @@ tablet.addEventListener('touchend', ev => {
 
 // As fichas usam o mesmo leitor dos exercícios, com ampliação para as telas menores.
 const fichas = [...document.querySelectorAll('[data-sheet]')];
-function mostrarFicha(i) {
-  const ficha = fichas[i];
+function mostrarFicha(i, lista = fichas) {
+  const livro = lista !== fichas;
+  const ficha = lista[i];
   const titulo = ficha.querySelector('strong').textContent;
-  const resumo = ficha.querySelector('strong + span').textContent;
+  const resumo = livro ? ficha.querySelector('img').alt : ficha.querySelector('strong + span').textContent;
   const imagem = ficha.querySelector('img').cloneNode();
   imagem.alt = titulo + '. ' + resumo;
   imagem.loading = 'eager';
@@ -83,6 +84,7 @@ function mostrarFicha(i) {
   treino.querySelector('h2').textContent = titulo;
   const pagina = treino.querySelector('.sheet-body');
   pagina.append(imagem);
+  if(livro) treino.querySelector("[data-next]").textContent="Próxima página";
   const zoom = treino.querySelector('[data-zoom]');
   zoom.addEventListener('click', () => {
     const ampliada = pagina.classList.toggle('zoom');
@@ -91,7 +93,7 @@ function mostrarFicha(i) {
     pagina.scrollTo(0,0);
   });
   treino.querySelector('[data-next]').addEventListener('click', () => {
-    mostrarFicha((i+1) % fichas.length);
+    mostrarFicha((i+1) % lista.length,lista);
     treino.querySelector('[data-next]').focus();
   });
 }
@@ -179,4 +181,46 @@ document.addEventListener('visibilitychange',programar);
 amostra.addEventListener('close',programar);
 reduzir.addEventListener('change',()=>automatico(false));
 automatico(rodar);indicador();
+
+
+;(()=>{
+ const el=document.querySelector('.folhas'),orig=[...el.children],bar=el.nextElementSibling,play=bar.querySelector('.auto')
+ const media=matchMedia('(prefers-reduced-motion: reduce)')
+ let active=!media.matches,hover=false,visible=false,frame,x=0,last=0
+ for(const node of orig){const copy=node.cloneNode(true);copy.tabIndex=-1;copy.setAttribute('aria-hidden','true');el.append(copy)}
+ const ciclo=()=>el.children[5].offsetLeft-orig[0].offsetLeft
+ function tick(t){
+   x=(x+Math.min(50,t-last)*(el.clientWidth<600?.024:.04))%ciclo()
+   el.scrollLeft=x;last=t;frame=requestAnimationFrame(tick)
+ }
+ function sync(){
+   cancelAnimationFrame(frame)
+   play.textContent=active?'Pausar':'Iniciar'
+   if(active&&visible&&!hover&&!document.hidden&&!amostra.open){
+     x=el.scrollLeft;last=performance.now();frame=requestAnimationFrame(tick)
+   }
+ }
+ function stop(){active=false;sync()}
+ play.onclick=()=>{active=!active;sync()}
+ function step(d){
+   stop()
+   const w=ciclo()/5
+   el.scrollTo({left:((Math.round(el.scrollLeft/w)+d+5)%5)*w,behavior:media.matches?'instant':'smooth'})
+ }
+ bar.querySelector('.prev').onclick=()=>step(-1)
+ bar.querySelector('.next').onclick=()=>step(1)
+ el.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;sync()}}
+ el.onpointerleave=()=>{hover=false;sync()}
+ el.onpointerdown=stop;el.onfocusin=stop
+ el.addEventListener('wheel',e=>{if(e.deltaX)stop()},{passive:true})
+ el.onclick=e=>{
+   const b=e.target.closest('.folha');if(!b)return
+   stop();mostrarFicha(Number(b.dataset.page),orig)
+   amostra.classList.add('sheet-modal')
+   amostra.querySelector('.close').setAttribute('aria-label','Fechar página')
+   amostra.showModal();amostra.scrollTop=0
+ }
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(el)
+ document.addEventListener('visibilitychange',sync);amostra.addEventListener('close',sync);media.addEventListener('change',stop);sync()
+})()
 

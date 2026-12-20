@@ -114,7 +114,7 @@ let rodar = !reduzir.matches, visivel = false, sobre = false, timer, arrasto, bl
 const distancia = () => cards[1].offsetLeft - cards[0].offsetLeft;
 const fim = () => Math.round((trilho.scrollWidth-trilho.clientWidth)/distancia());
 const atual = () => Math.max(0, Math.min(fim(), Math.round(trilho.scrollLeft/distancia())));
-function indicador(){
+function indicador(){ if(trilho.hidden)return;
   const inicio = atual()+1, ultimo = Math.min(cards.length, inicio+cards.length-fim()-1);
   controles.querySelector('output').value = (inicio===ultimo ? inicio : inicio+'–'+ultimo)+' de '+cards.length;
 }
@@ -223,4 +223,46 @@ automatico(rodar);indicador();
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(el)
  document.addEventListener('visibilitychange',sync);amostra.addEventListener('close',sync);media.addEventListener('change',stop);sync()
 })()
+
+
+const painel=document.querySelector('.cinema'), filme=painel.querySelector('video'), temas=[...painel.querySelectorAll('[data-filme]')], pausa=painel.querySelector('.pausa');
+const modo=document.querySelector('.modos'), botoes=[...modo.children];
+let cena=0, tocar=!reduzir.matches, naTela=false;
+function tocarCena(){
+ const pronto=naTela&&!painel.hidden&&!document.hidden&&!amostra.open;
+ if(pronto&&!filme.hasAttribute('src'))filme.src='assets/'+temas[cena].dataset.filme+'.mp4';
+ if(pronto&&tocar)filme.play().catch(err=>{if(err.name==='NotAllowedError'){tocar=false;tocarCena()}});else filme.pause();
+ pausa.textContent=tocar?'Ⅱ  Pausar':'▶  Assistir';
+}
+function mostrarCena(n){
+ cena=(n+3)%3;
+ temas.forEach((b,i)=>b.setAttribute('aria-pressed',i===cena));
+ filme.pause();filme.removeAttribute('src');
+ filme.poster='assets/'+temas[cena].dataset.filme+'.jpg';
+ filme.setAttribute('aria-label',temas[cena].title);
+ painel.querySelector('.legenda').textContent=temas[cena].dataset.dica;
+ tocarCena()
+}
+temas.forEach((b,i)=>b.onclick=()=>mostrarCena(i));
+pausa.onclick=()=>{tocar=!tocar;tocarCena()};
+painel.querySelector('.antes').onclick=()=>mostrarCena(cena-1);
+painel.querySelector('.depois').onclick=()=>mostrarCena(cena+1);
+let inicio;
+filme.addEventListener('touchstart',e=>inicio=e.touches[0],{passive:true});
+filme.addEventListener('touchend',e=>{
+ if(!inicio)return;
+ const x=e.changedTouches[0].clientX-inicio.clientX,y=e.changedTouches[0].clientY-inicio.clientY;
+ if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)mostrarCena(cena+(x<0?1:-1));
+ inicio=null;
+},{passive:true});
+painel.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();mostrarCena(cena+(e.key==='ArrowRight'?1:-1));temas[cena].focus({preventScroll:true})}};
+botoes.forEach((b,i)=>b.onclick=()=>{
+ painel.hidden=!!i;trilho.hidden=controles.hidden=!i;
+ botoes.forEach(item=>item.setAttribute('aria-pressed',item===b));
+ tocarCena();if(i)requestAnimationFrame(indicador)
+});
+document.addEventListener('visibilitychange',tocarCena);
+reduzir.addEventListener('change',()=>{tocar=!reduzir.matches;tocarCena()});
+new IntersectionObserver(([e])=>{naTela=e.intersectionRatio>.25;tocarCena()},{threshold:[0,.26]}).observe(filme);
+mostrarCena(0);
 

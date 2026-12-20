@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#fffcf6">
 <link rel="icon" href="assets/pata.svg">
 <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=2">
-<script defer src="pagina.js?v=2"></script>
+<link rel="stylesheet" href="estilo.css?v=3">
+<script defer src="pagina.js?v=3"></script>
 </head>
 <body id="inicio">
 <header class="wrap">
@@ -49,8 +49,8 @@
 <section class="section wrap center" id="conteudo">
 <div class="label">Por dentro do guia</div>
 <h2>O que você quer <em>ensinar primeiro?</em></h2>
-<p class="lead">Do chinelo roído ao puxão na guia, cada situação pede um treino diferente. Escolha a que mais acontece na sua casa e veja como começar.</p>
-<div class="grid lessons">
+<p class="lead">Deslize para ver os seis treinos. Toque na situação que mais acontece na sua casa e experimente o primeiro exercício.</p>
+<div class="grid lessons rail" role="region" aria-roledescription="carrossel" aria-label="Treinos do guia" tabindex="0">
 <button type="button" class="lesson" aria-haspopup="dialog" aria-controls="amostra" data-exercise="atencao">
 <img src="assets/atencao.webp" alt="" loading="lazy" width="585" height="437">
 <span class="info"><strong>Atenção e comandos</strong><span>Ensine “senta”, “fica” e “vem” sem repetir o comando dez vezes.</span><b><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-3-2-6-2.8-10-2v14c4-.8 7 0 10 2 3-2 6-2.8 10-2v-14c-4-.8-7 0-10 2Zm0 0v14"/></svg>Ver treino</b></span></button>
@@ -71,7 +71,7 @@
 <span class="info"><strong>Voltar quando chamado</strong><span>Treine o “vem” aos poucos, inclusive quando algo disputa a atenção dele.</span><b><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-3-2-6-2.8-10-2v14c4-.8 7 0 10 2 3-2 6-2.8 10-2v-14c-4-.8-7 0-10 2Zm0 0v14"/></svg>Ver treino</b></span></button>
 <template id="chamado"><img src="assets/chamado.webp" alt=""><div class="steps"><div class="label">Experimente agora</div><h2 id="exercicio">Um convite para voltar</h2><ol><li>Em um espaço fechado e seguro, espere seu cão olhar para você a poucos passos de distância.</li><li>Diga “vem” uma vez, com voz animada, e recue um passo. Recompense assim que ele chegar perto.</li><li>Libere seu cão para brincar de novo. Assim, voltar para você também pode significar que a diversão continua.</li></ol><a href="#oferta" class="btn">Quero o guia completo</a></div></template>
 </div>
-</section>
+<div class="gallery-controls"><button class="prev" aria-label="Treino anterior"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><output aria-live="off"></output><button class="next" aria-label="Próximo treino"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button class="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Pausar</span></button></div></section>
 <section class="training" id="pratica">
 <div class="wrap walkthrough">
 <div class="pitch">

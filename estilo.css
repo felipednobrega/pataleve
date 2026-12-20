@@ -321,3 +321,22 @@ img[src$="mordidas.webp"]{object-position:50% 29%}
 .price .amount strong{font-size:1.95rem}.price .amount span{font-size:.8rem}
 .price li{font-size:.88rem}.price .included{padding:4px 6px}
 }
+
+.lessons.rail{display:flex;max-width:none;overflow-x:auto;gap:20px;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 4px 18px;margin:1.7rem -4px 0;overscroll-behavior-x:contain;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail .lesson{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;min-width:0;user-select:none}
+.rail img{-webkit-user-drag:none}
+.rail .lesson:focus-visible{outline-offset:-4px}
+.rail.grabbing{scroll-snap-type:none}
+.rail.grabbing *{cursor:grabbing}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.gallery-controls button{display:flex;align-items:center;justify-content:center;color:var(--teal);border:1px solid #b6dcd0;border-radius:30px;background:#fff;width:44px;height:44px;font-weight:700;font-size:.9rem}
+.gallery-controls button:hover{background:var(--mint)}
+.gallery-controls .auto{width:auto;gap:7px;padding:0 16px}
+.gallery-controls .auto svg{width:15px;height:15px;fill:currentColor}
+.gallery-controls output{font-size:.94rem;font-weight:750;font-variant-numeric:tabular-nums}
+.gallery-controls .prev svg{transform:rotate(180deg)}
+#conteudo .lead{max-width:630px}
+@media(max-width:990px){.rail .lesson{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:650px){.lessons.rail{gap:14px;scroll-padding-left:4px;margin-top:1.1rem}.rail .lesson{flex-basis:92%}.gallery-controls{gap:10px}.gallery-controls .auto{padding:0 12px}.rail .info{padding:1.15rem}}
+

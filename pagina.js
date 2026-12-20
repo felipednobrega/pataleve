@@ -125,7 +125,7 @@ function mover(delta){
 function programar(){
   clearTimeout(timer);
   if(rodar && visivel && !sobre && !document.hidden && !amostra.open)
-    timer=setTimeout(()=>{mover(1);programar()},5200);
+    timer=setTimeout(()=>{mover(1);programar()},6100);
 }
 function automatico(ativo){
   rodar=ativo;
@@ -176,7 +176,7 @@ window.addEventListener('pointerup',soltar);
 window.addEventListener('pointercancel',soltar);
 trilho.addEventListener('click',e=>{if(bloqueio){e.preventDefault();e.stopPropagation()}},true);
 new ResizeObserver(indicador).observe(trilho);
-new IntersectionObserver(([e])=>{visivel=e.intersectionRatio>=.35;programar()},{threshold:[0,.35]}).observe(trilho);
+new IntersectionObserver(([e])=>{visivel=e.intersectionRatio>=.55;programar()},{threshold:[0,.55]}).observe(trilho);
 document.addEventListener('visibilitychange',programar);
 amostra.addEventListener('close',programar);
 reduzir.addEventListener('change',()=>automatico(false));
@@ -225,44 +225,63 @@ automatico(rodar);indicador();
 })()
 
 
-const painel=document.querySelector('.cinema'), filme=painel.querySelector('video'), temas=[...painel.querySelectorAll('[data-filme]')], pausa=painel.querySelector('.pausa');
-const modo=document.querySelector('.modos'), botoes=[...modo.children];
-let cena=0, tocar=!reduzir.matches, naTela=false;
-function tocarCena(){
- const pronto=naTela&&!painel.hidden&&!document.hidden&&!amostra.open;
- if(pronto&&!filme.hasAttribute('src'))filme.src='assets/'+temas[cena].dataset.filme+'.mp4';
- if(pronto&&tocar)filme.play().catch(err=>{if(err.name==='NotAllowedError'){tocar=false;tocarCena()}});else filme.pause();
- pausa.textContent=tocar?'Ⅱ  Pausar':'▶  Assistir';
+
+;(()=>{
+const box=document.querySelector('.showcase'), stage=box.querySelector('.stage'), videos=[...stage.children], dots=[...box.querySelectorAll('.timeline button')], pause=box.querySelector('.stop')
+let index=0,active=!reduzir.matches,visible=false,start,elapsed=0,raf,previous,stamp=0
+const interval=8000
+function load(i){
+ const video=videos[i]
+ if(!video.hasAttribute('src')){video.muted=true;video.src=video.dataset.src}
+ return video
 }
-function mostrarCena(n){
- cena=(n+3)%3;
- temas.forEach((b,i)=>b.setAttribute('aria-pressed',i===cena));
- filme.pause();filme.removeAttribute('src');
- filme.poster='assets/'+temas[cena].dataset.filme+'.jpg';
- filme.setAttribute('aria-label',temas[cena].title);
- painel.querySelector('.legenda').textContent=temas[cena].dataset.dica;
- tocarCena()
+function progress(t){
+ const video=videos[index]
+ if(!video.paused&&video.readyState>=2)elapsed+=Math.min(100,t-previous)
+ previous=t
+ dots[index].firstChild.style.setProperty('--fill',elapsed/interval*100+'%')
+ if(elapsed>=interval)return go(index+1)
+ raf=requestAnimationFrame(progress)
 }
-temas.forEach((b,i)=>b.onclick=()=>mostrarCena(i));
-pausa.onclick=()=>{tocar=!tocar;tocarCena()};
-painel.querySelector('.antes').onclick=()=>mostrarCena(cena-1);
-painel.querySelector('.depois').onclick=()=>mostrarCena(cena+1);
-let inicio;
-filme.addEventListener('touchstart',e=>inicio=e.touches[0],{passive:true});
-filme.addEventListener('touchend',e=>{
- if(!inicio)return;
- const x=e.changedTouches[0].clientX-inicio.clientX,y=e.changedTouches[0].clientY-inicio.clientY;
- if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)mostrarCena(cena+(x<0?1:-1));
- inicio=null;
-},{passive:true});
-painel.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();mostrarCena(cena+(e.key==='ArrowRight'?1:-1));temas[cena].focus({preventScroll:true})}};
-botoes.forEach((b,i)=>b.onclick=()=>{
- painel.hidden=!!i;trilho.hidden=controles.hidden=!i;
- botoes.forEach(item=>item.setAttribute('aria-pressed',item===b));
- tocarCena();if(i)requestAnimationFrame(indicador)
-});
-document.addEventListener('visibilitychange',tocarCena);
-reduzir.addEventListener('change',()=>{tocar=!reduzir.matches;tocarCena()});
-new IntersectionObserver(([e])=>{naTela=e.intersectionRatio>.25;tocarCena()},{threshold:[0,.26]}).observe(filme);
-mostrarCena(0);
+function sync(){
+ cancelAnimationFrame(raf)
+ pause.setAttribute('aria-label',active?'Pausar cenas':'Reproduzir cenas')
+ pause.querySelector('path').setAttribute('d',active?'M5 3h5v18H5zM14 3h5v18h-5z':'M5 2v20l17-10Z')
+ const v=videos[index]
+ if(!visible||document.hidden||!active||amostra.open){v.pause();return}
+ load(index).play().catch(e=>{if(v===videos[index]&&e.name!=='AbortError'){active=false;sync()}})
+ previous=performance.now();raf=requestAnimationFrame(progress)
+}
+function go(n){
+ const dir=n>index?1:-1, old=videos[index],id=++stamp
+ index=(n+videos.length)%videos.length
+ const current=videos[index]
+ videos.forEach(v=>{v.getAnimations().forEach(a=>a.cancel());v.hidden=v!==current;v.pause()})
+ if(current.readyState)current.currentTime=0
+ if(old!==current&&!reduzir.matches){
+   old.hidden=false
+   const move=(v,a,b)=>v.animate([{transform:'translateX('+a+'%)'},{transform:'translateX('+b+'%)'}],{duration:560,easing:'cubic-bezier(.3,.7,.25,1)'})
+   move(old,0,-100*dir).onfinish=()=>{if(stamp===id)old.hidden=true}
+   move(current,100*dir,0)
+ }
+ elapsed=0
+ dots.forEach((d,i)=>{d.setAttribute('aria-current',i===index);d.firstChild.style.setProperty('--fill',i<index?'100%':i===index?'5%':'0%')})
+ box.querySelector('h3').textContent=current.getAttribute('aria-label')
+ box.querySelector('.caption').textContent=current.dataset.tip
+ sync()
+}
+pause.onclick=()=>{active=!active;sync()}
+box.querySelector('.back').onclick=()=>go(index-1)
+box.querySelector('.forward').onclick=()=>go(index+1)
+dots.forEach((b,i)=>b.onclick=()=>go(i))
+stage.onpointerdown=e=>{if(e.isPrimary){start=e.clientX;stage.setPointerCapture(e.pointerId)}}
+stage.onpointercancel=()=>start=null
+stage.onpointerup=e=>{if(start!=null&&Math.abs(e.clientX-start)>42)go(index+(e.clientX<start?1:-1));start=null}
+box.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowLeft'?-1:1))}}
+new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.5;sync()},{threshold:[0,.5]}).observe(stage)
+document.addEventListener('visibilitychange',sync)
+new MutationObserver(sync).observe(amostra,{attributes:true,attributeFilter:['open']})
+reduzir.addEventListener('change',()=>{active=!reduzir.matches;sync()})
+go(0)
+})()
 

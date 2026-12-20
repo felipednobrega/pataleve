@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#fffcf6">
 <link rel="icon" href="assets/pata.svg">
 <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=11">
-<script defer src="pagina.js?v=11"></script>
+<link rel="stylesheet" href="estilo.css?v=12">
+<script defer src="pagina.js?v=12"></script>
 <style>@media(min-width:741px) and (max-width:1190px){.hero-in{min-height:49vw}}@media(max-width:740px){
 .hero-in{display:flex;flex-direction:column;text-align:center;padding:20px 0 68px}
 .intro{display:contents}
@@ -52,13 +52,15 @@
 </div></section>
 <section class="section wrap center" id="conteudo">
 <div class="label">Adestramento na prática</div>
-<h2>O que você quer <em>ensinar primeiro?</em></h2>
-<div class="modos"><button aria-pressed="true">Ver em ação</button><button aria-pressed="false">6 treinos guiados</button></div>
-<div class="cinema" role="region" aria-roledescription="carrossel" aria-label="Cães em ação">
-<div class="palco"><video muted loop playsinline preload="none" poster="assets/pata.jpg" width="832" height="468"></video>
-<button class="antes" aria-label="Cena anterior">❮</button><button class="depois" aria-label="Próxima cena">❯</button><button class="pausa">Pausar</button></div>
-<div class="temas"><button data-filme="pata" title="Border collie sentado dá a pata" data-dica="Espere que ele levante a pata por conta própria. Elogie assim que ela tocar sua mão.">Dar a pata</button><button data-filme="andar" title="Golden retriever passeando com seu tutor no parque" data-dica="Quando a guia estiver frouxa, recompense ao lado da sua perna e continue o passeio.">Passear</button><button data-filme="brincar" title="Cão brincando com uma menina no quintal" data-dica="Use a brincadeira como recompensa. Depois que ele atender ao chamado, ofereça o brinquedo favorito.">Brincar</button></div><p class="legenda" aria-live="polite"></p></div>
-<div hidden class="grid lessons rail" role="region" aria-roledescription="carrossel" aria-label="Treinos do guia" tabindex="0">
+<h2>Veja o treino <em>em ação</em></h2>
+<div class="showcase" role="region" aria-label="Cães em ação" aria-roledescription="carrossel">
+<div class="stage"><video playsinline muted loop preload="none" data-src="assets/pata.mp4" poster="assets/pata.jpg" aria-label="Dar a pata" data-tip="Espere que ele levante a pata por conta própria. Elogie assim que ela tocar sua mão." ></video><video playsinline muted loop preload="none" data-src="assets/bola.mp4" poster="assets/bola.jpg" aria-label="Buscar a bola" data-tip="Role a bola por uma distância curta. Quando ele voltar com ela, ofereça uma troca e jogue de novo." hidden></video><video playsinline muted loop preload="none" data-src="assets/espera.mp4" poster="assets/espera.jpg" aria-label="Esperar para sair" data-tip="Antes de começar a andar, espere um instante de calma. Diga “vamos” e dê o primeiro passo." hidden></video><video playsinline muted loop preload="none" data-src="assets/andar.mp4" poster="assets/andar.jpg" aria-label="Passear sem puxar" data-tip="Quando a guia estiver frouxa, recompense ao lado da sua perna e continue o passeio." hidden></video><video playsinline muted loop preload="none" data-src="assets/brincar.mp4" poster="assets/brincar.jpg" aria-label="Voltar ao chamado" data-tip="Chame seu cão e, quando ele vier, ofereça o brinquedo favorito. Depois deixe a brincadeira continuar." hidden></video><video playsinline muted loop preload="none" data-src="assets/calma.mp4" poster="assets/calma.jpg" aria-label="Aceitar o toque" data-tip="Comece com um toque breve na pata. Faça uma pausa e respeite o espaço dele se quiser se afastar." hidden></video></div>
+<div class="timeline"><button aria-label="Ver cena — Dar a pata"><i></i></button><button aria-label="Ver cena — Buscar a bola"><i></i></button><button aria-label="Ver cena — Esperar para sair"><i></i></button><button aria-label="Ver cena — Passear sem puxar"><i></i></button><button aria-label="Ver cena — Voltar ao chamado"><i></i></button><button aria-label="Ver cena — Aceitar o toque"><i></i></button></div>
+<div class="scene-line"><h3>Dar a pata</h3><div><button class="back" aria-label="Cena anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button class="stop" aria-label="Pausar cenas"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button class="forward" aria-label="Próxima cena"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<p class="caption"></p></div>
+</section>
+<section class="section wrap center" id="exercicios"><div class="label">6 treinos guiados</div><h2>O que você quer <em>ensinar primeiro?</em></h2><p class="lead">Toque em um treino para ver o passo a passo.</p>
+<div class="grid lessons rail" role="region" aria-roledescription="carrossel" aria-label="Treinos do guia" tabindex="0">
 <button type="button" class="lesson" aria-haspopup="dialog" aria-controls="amostra" data-exercise="atencao">
 <img src="assets/atencao.webp" alt="" loading="lazy" width="585" height="437">
 <span class="info"><strong>Atenção e comandos</strong><span>Chame a atenção dele antes de pedir “senta” ou “fica”.</span><b><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-3-2-6-2.8-10-2v14c4-.8 7 0 10 2 3-2 6-2.8 10-2v-14c-4-.8-7 0-10 2Zm0 0v14"/></svg>Ver treino</b></span></button>
@@ -79,7 +81,7 @@
 <span class="info"><strong>Voltar quando chamado</strong><span>Use a própria brincadeira como recompensa pelo “vem”.</span><b><svg class="icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-3-2-6-2.8-10-2v14c4-.8 7 0 10 2 3-2 6-2.8 10-2v-14c-4-.8-7 0-10 2Zm0 0v14"/></svg>Ver treino</b></span></button>
 <template id="chamado"><img src="assets/chamado.webp" alt=""><div class="steps"><h2 id="exercicio">Um convite para voltar</h2><ol><li>Em um espaço fechado e seguro, espere seu cão olhar para você a poucos passos de distância.</li><li>Diga “vem” uma vez, com voz animada, e recue um passo. Recompense assim que ele chegar perto.</li><li>Libere seu cão para brincar de novo. Assim, voltar para você também pode significar que a diversão continua.</li></ol><a href="#oferta" class="btn">Quero o guia completo</a></div></template>
 </div>
-<div hidden class="gallery-controls"><button class="prev" aria-label="Treino anterior"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><output aria-live="off"></output><button class="next" aria-label="Próximo treino"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button class="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Pausar</span></button></div></section>
+<div class="gallery-controls"><button class="prev" aria-label="Treino anterior"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><output aria-live="off"></output><button class="next" aria-label="Próximo treino"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button class="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Pausar</span></button></div></section>
 <section class="training" id="pratica">
 <div class="wrap walkthrough">
 <div class="pitch">

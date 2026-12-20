@@ -353,3 +353,23 @@ img[src$="mordidas.webp"]{object-position:50% 29%}
 @media(max-width:990px){.folha{flex-basis:32%}}
 @media(max-width:700px){.folha{flex-basis:47%}}
 @media(max-width:500px){.folha{flex-basis:78%}}
+/* Capas e fichas do kit */
+#bonus .lead{max-width:660px}
+.extra{--accent:#086b5c;--photo:url(assets/atencao.webp)}
+.extra:nth-child(2){--accent:#895207;--photo:url(assets/banheiro.webp)}
+.extra:nth-child(3){--accent:#9c432b;--photo:url(assets/chamado.webp)}
+.extras .paper{container-type:inline-size;aspect-ratio:1.22;padding:0;background:radial-gradient(ellipse at 50% 50%,#fff9,transparent 70%),var(--paper);isolation:isolate}
+.paper:after{display:none}
+.extras .paper img{position:absolute;width:40%;max-width:none;right:14%;top:17%;transform:rotate(10deg);box-shadow:0 2px 4px #21383326,0 9px 16px #18393120}
+.booklet{display:block;position:absolute;top:9%;left:18%;width:46%;height:80%;text-align:center;background:#fffdf7;overflow:hidden;border-radius:1cqw 2.5cqw 2.5cqw 1cqw;transform:rotate(-8deg);box-shadow:-.5cqw .8cqw #e0dfd7,-1cqw 1.25cqw white,-1.25cqw 1.6cqw var(--accent),-2cqw 4cqw 5cqw #18393138;transition:transform .32s}
+.stamp{display:flex;align-items:center;justify-content:center;gap:.7cqw;font-size:3cqw;font-weight:800;letter-spacing:-.04em;margin:4cqw 0 2.3cqw;color:var(--teal)}
+.stamp .paw{transform:rotate(-12deg);width:3.5cqw;height:3.5cqw}
+.boxtitle{font-size:5.4cqw;letter-spacing:-.05em;line-height:1.09;display:block;font-weight:800;color:var(--accent)}
+.dogpic{position:absolute;inset:43% 0 0;background:var(--photo) center top/cover;border-radius:55% 55% 0 0/32% 32% 0 0;border-top:1.6cqw solid var(--tape)}
+.booklet:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#12352a24,transparent 3%,#12352a19 4%,transparent 7%)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.extras .extra:hover .paper img{transform:translateX(6%) rotate(14deg)}
+.extra:hover .booklet{transform:translateX(-5%) rotate(-4deg)}
+}
+@media(prefers-reduced-motion:reduce){.extras .extra:hover img{transform:rotate(10deg)}}
+

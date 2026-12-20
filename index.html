@@ -15,7 +15,12 @@
 .intro{display:contents}
 .hero-in .art{order:1;left:auto;transform:none;align-self:center;flex:none;margin:0 0 1.4rem;clip-path:ellipse(70% 59% at 50% 41%)}
 .intro p{order:2;position:relative;z-index:3}
-}</style>
+}
+.lia-pair{position:relative;margin:0 5% 7% 0}
+#autora .lia-pair img:first-child{width:100%;display:block}
+#autora .lia-pair img+img{width:36%;position:absolute;bottom:-8%;right:-7%;transform:rotate(6deg);border-radius:4px;border:7px solid white;outline:3px solid #d9af7d;box-shadow:0 6px 17px #49381838}
+@media(max-width:760px){.lia-pair{width:76%;max-width:310px;margin:0 auto 7%}#autora .lia-pair img+img{border-width:5px}}
+</style>
 </head>
 <body id="inicio">
 <header class="wrap">
@@ -139,7 +144,7 @@
 </div></div>
 </section>
 <section class="wrap section" id="autora" aria-labelledby="nome-autora">
-<img src="assets/lia-retrato.webp" width="880" height="880" loading="lazy" alt="Lia com um golden retriever no quintal">
+<div class="lia-pair"><img src="assets/lia-retrato.webp" width="880" height="880" loading="lazy" alt="Lia com um golden retriever no quintal"><img src="assets/lia.webp" width="880" height="880" alt="Pintura da Lia cumprimentando o golden" loading="lazy"></div>
 <div><div class="label">Como nasceu o guia</div>
 <h2 id="nome-autora">Lia <em>da PataLeve</em></h2>
 <p>Você pega a guia, seu cão começa a pular e todo mundo diz “espere ele se acalmar”. <strong>Mas o que você faz enquanto ele pula?</strong></p>

@@ -10,7 +10,12 @@
 <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css?v=6">
 <script defer src="pagina.js?v=6"></script>
-<style>@media(min-width:741px) and (max-width:1190px){.hero-in{min-height:49vw}}</style>
+<style>@media(min-width:741px) and (max-width:1190px){.hero-in{min-height:49vw}}@media(max-width:740px){
+.hero-in{display:flex;flex-direction:column;text-align:center;padding:20px 0 68px}
+.intro{display:contents}
+.hero-in .art{order:1;left:auto;transform:none;align-self:center;flex:none;margin:0 0 1.4rem;clip-path:ellipse(70% 59% at 50% 41%)}
+.intro p{order:2;position:relative;z-index:3}
+}</style>
 </head>
 <body id="inicio">
 <header class="wrap">
